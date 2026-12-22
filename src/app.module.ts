@@ -12,6 +12,7 @@ import { TypesModule } from './types/types.module.js';
 import { StorageModule } from './storage/storage.module.js';
 import { TokenModule } from './token/token.module.js';
 import { ProductCommentModule } from './product-comment/product-comment.module.js';
+import pg from "pg"
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -30,6 +31,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         autoLoadEntities: true,
         synchronize: true,
         logging: true,
+        driver: pg
       }),
     }),
     DataBaseModule,
