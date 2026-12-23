@@ -46,7 +46,7 @@ async function bootstrap() {
   app.use(passport.session());
 
   app.enableCors({
-    origin: configService.get<string>('SERVER_PUBLIC_URL'),
+    origin: "*",
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   });

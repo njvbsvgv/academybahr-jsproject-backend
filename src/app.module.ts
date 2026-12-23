@@ -12,6 +12,7 @@ import { TypesModule } from './types/types.module.js';
 import { StorageModule } from './storage/storage.module.js';
 import { TokenModule } from './token/token.module.js';
 import { ProductCommentModule } from './product-comment/product-comment.module.js';
+import { ShoppingCartModule } from './shopping-cart/shopping-cart.module.js';
 import pg from "pg"
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -27,7 +28,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
-        url: configService.get<string>('DATABASE_HOST_URL'),
+        url: configService.get<string>('DATABASE_URL'),
         autoLoadEntities: true,
         synchronize: true,
         logging: true,
@@ -42,6 +43,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     StorageModule,
     TokenModule,
     ProductCommentModule,
+    ShoppingCartModule,
   ],
   controllers: [AppController],
   providers: [AppService],
